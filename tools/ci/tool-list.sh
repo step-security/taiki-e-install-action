@@ -12,6 +12,7 @@ glibc_pre_2_39_incompat=(
   cargo-deb
   cargo-mutants
   cargo-spellcheck
+  wasm-bindgen
   zizmor
 )
 # version `GLIBC_2.35' not found
@@ -24,7 +25,9 @@ glibc_pre_2_34_incompat=(
   "${glibc_pre_2_35_incompat[@]}"
   cargo-sort
   cargo-vet
+  deepsource
   espup
+  similarity-rs
   wait-for-them
   xbuild
 )
@@ -48,9 +51,14 @@ glibc_pre_2_27_incompat=(
   protoc
   valgrind
 )
+# version `GLIBC_2.18' not found
+glibc_pre_2_18_incompat=(
+  "${glibc_pre_2_27_incompat[@]}"
+  mold
+)
 # version `GLIBC_2.17' not found
 glibc_pre_2_17_incompat=(
-  "${glibc_pre_2_27_incompat[@]}"
+  "${glibc_pre_2_18_incompat[@]}"
   deepsource # https://github.com/DeepSourceCorp/cli/issues/245
   rafn       # built on ubuntu-24.04, requires GLIBC_2.17+
   rust
@@ -75,6 +83,17 @@ esac
 runner="${2:-}"
 case "$(uname -s)" in
   Linux)
+    function libc_version_lower_than {
+      local host_version=$1
+      local version=$2
+
+      if [[ "$(LC_ALL=C sort -Vu <<<"${version}"$'\n'"${host_version}" | tail -1)" != "${host_version}" ]]; then
+        return 0
+      else
+        return 1
+      fi
+    }
+
     host_os=linux
     ldd_version=$(ldd --version 2>&1 || true)
     if [[ "${ldd_version}" == *'musl'* ]]; then
@@ -82,39 +101,22 @@ case "$(uname -s)" in
     else
       host_glibc_version=$(grep -E "GLIBC|GNU libc" <<<"${ldd_version}")
       host_glibc_version="${host_glibc_version##* }"
-      higher_glibc_version=$(LC_ALL=C sort -Vu <<<"2.39"$'\n'"${host_glibc_version}" | tail -1)
-      if [[ "${higher_glibc_version}" != "${host_glibc_version}" ]]; then
-        higher_glibc_version=$(LC_ALL=C sort -Vu <<<"2.35"$'\n'"${host_glibc_version}" | tail -1)
-        if [[ "${higher_glibc_version}" != "${host_glibc_version}" ]]; then
-          higher_glibc_version=$(LC_ALL=C sort -Vu <<<"2.34"$'\n'"${host_glibc_version}" | tail -1)
-          if [[ "${higher_glibc_version}" != "${host_glibc_version}" ]]; then
-            higher_glibc_version=$(LC_ALL=C sort -Vu <<<"2.31"$'\n'"${host_glibc_version}" | tail -1)
-            if [[ "${higher_glibc_version}" != "${host_glibc_version}" ]]; then
-              higher_glibc_version=$(LC_ALL=C sort -Vu <<<"2.28"$'\n'"${host_glibc_version}" | tail -1)
-              if [[ "${higher_glibc_version}" != "${host_glibc_version}" ]]; then
-                higher_glibc_version=$(LC_ALL=C sort -Vu <<<"2.27"$'\n'"${host_glibc_version}" | tail -1)
-                if [[ "${higher_glibc_version}" != "${host_glibc_version}" ]]; then
-                  higher_glibc_version=$(LC_ALL=C sort -Vu <<<"2.17"$'\n'"${host_glibc_version}" | tail -1)
-                  if [[ "${higher_glibc_version}" != "${host_glibc_version}" ]]; then
-                    incompat_tools+=("${glibc_pre_2_17_incompat[@]}")
-                  else
-                    incompat_tools+=("${glibc_pre_2_27_incompat[@]}")
-                  fi
-                else
-                  incompat_tools+=("${glibc_pre_2_28_incompat[@]}")
-                fi
-              else
-                incompat_tools+=("${glibc_pre_2_31_incompat[@]}")
-              fi
-            else
-              incompat_tools+=("${glibc_pre_2_34_incompat[@]}")
-            fi
-          else
-            incompat_tools+=("${glibc_pre_2_35_incompat[@]}")
-          fi
-        else
-          incompat_tools+=("${glibc_pre_2_39_incompat[@]}")
-        fi
+      if libc_version_lower_than "${host_glibc_version}" 2.17; then
+        incompat_tools+=("${glibc_pre_2_17_incompat[@]}")
+      elif libc_version_lower_than "${host_glibc_version}" 2.18; then
+        incompat_tools+=("${glibc_pre_2_18_incompat[@]}")
+      elif libc_version_lower_than "${host_glibc_version}" 2.27; then
+        incompat_tools+=("${glibc_pre_2_27_incompat[@]}")
+      elif libc_version_lower_than "${host_glibc_version}" 2.28; then
+        incompat_tools+=("${glibc_pre_2_28_incompat[@]}")
+      elif libc_version_lower_than "${host_glibc_version}" 2.31; then
+        incompat_tools+=("${glibc_pre_2_31_incompat[@]}")
+      elif libc_version_lower_than "${host_glibc_version}" 2.34; then
+        incompat_tools+=("${glibc_pre_2_34_incompat[@]}")
+      elif libc_version_lower_than "${host_glibc_version}" 2.35; then
+        incompat_tools+=("${glibc_pre_2_35_incompat[@]}")
+      elif libc_version_lower_than "${host_glibc_version}" 2.39; then
+        incompat_tools+=("${glibc_pre_2_39_incompat[@]}")
       fi
     fi
     if ! type -P snap >/dev/null; then
@@ -130,14 +132,11 @@ case "$(uname -s)" in
       # no zstd in package manager
       debian/eol:jessie-slim | ubuntu:14.04 | alpine:3.2) incompat_tools+=(bpf-linker) ;;
       # x: error while loading shared libraries: libssl.so.3: cannot open shared object file: No such file or directory
-      ubuntu:rolling) incompat_tools+=(xbuild) ;;
+      ubuntu:rolling | fedora:latest | archlinux:latest) incompat_tools+=(xbuild) ;;
     esac
     ;;
   Darwin)
     host_os=macos
-    if [[ "${runner}" == 'macos-15-intel' ]]; then
-      incompat_tools+=(cargo-rdme martin release-plz) # no prebuilt binary
-    fi
     ;;
   MINGW* | MSYS* | CYGWIN* | Windows_NT) host_os=windows ;;
   *) bail "unrecognized OS type '$(uname -s)'" ;;
@@ -173,7 +172,12 @@ for manifest in tools/codegen/base/*.json; do
       fi
       ;;
     *)
-      if [[ "$(jq -r --arg p "x86_64_${host_os}" '.platform[$p]' "${manifest}")" == "null" ]] && [[ "$(jq -r --arg p "${host_arch}_${host_os}" '.platform[$p]' "${manifest}")" == "null" ]]; then
+      if [[ "${host_os}" == "macos" && "${runner}" == "macos-15-intel" ]]; then
+        has_binary=$(jq '.[.latest.version].x86_64_macos != null' "manifests/${tool_name}.json")
+        if [[ "${has_binary}" != "true" ]]; then
+          continue
+        fi
+      elif [[ "$(jq -r --arg p "x86_64_${host_os}" '.platform[$p]' "${manifest}")" == "null" ]] && [[ "$(jq -r --arg p "${host_arch}_${host_os}" '.platform[$p]' "${manifest}")" == "null" ]]; then
         continue
       fi
       ;;
