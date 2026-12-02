@@ -24,36 +24,36 @@
     }
   },
   "latest": {
-    "version": "1.26.1"
+    "version": "1.28.0"
   },
-  "1.26.1": {
+  "1.28.0": {
     "x86_64_linux_musl": {
-      "etag": "0x8DF31D4BCBA55A8",
-      "hash": "43d379fef8cb450961a14ff113e7bce7b5e1e52db709c776d186f928d8a20a40"
+      "etag": "0x8DF47E5FBEDB68F",
+      "hash": "dad3d904258f50b0cc5ac34e6a6e8cefbada8bf65ab3da063faa1d6b534ad28a"
     },
     "x86_64_macos": {
-      "etag": "0x8DF31D4C4A5FF83",
-      "hash": "9460fb1b3c465f1bc979425ee637e4958c5a0a550cb0c83cb429604893c9cb7e"
+      "etag": "0x8DF47E5FAAB9614",
+      "hash": "d5bab1d79645dc1b92fb050c7fafef6b6fa37122c36ae7266e2054ebeec2be65"
     },
     "x86_64_windows": {
-      "etag": "0x8DF31D4C23E5795",
-      "hash": "b6d110d4911bc77c6dcf53f7ba0322ba826e487684adf1d468cdaf30607cad2b"
+      "etag": "0x8DF47E5FB05C9C4",
+      "hash": "72b0b451ea85173c6b7d484913051dd53bfa2155f065fce8ee4494ff54d95aa4"
     },
     "aarch64_linux_musl": {
-      "etag": "0x8DF31D4D1B5672E",
-      "hash": "243dbea9976495f0a5640f856283b5b3d934113381c9a1fba347c9e4b1fea142"
+      "etag": "0x8DF47E5F915F26A",
+      "hash": "a2fc44f58416eecd6091eb55b21bda968283fc7cae7712679cbb4f490c8a1489"
     },
     "aarch64_macos": {
-      "etag": "0x8DF31D4DB77518D",
-      "hash": "f98f9e19ba97b483d4058d8388a8ec9ee8ffdba487f4c07aa4516f0edd44b152"
+      "etag": "0x8DF47E5F830F02D",
+      "hash": "e76299031c8240273cbb5d3244c133f6219f92b0d7704853759686c92345cda8"
     },
     "aarch64_windows": {
-      "etag": "0x8DF31D4D83773DF",
-      "hash": "4806a9f038dd040a1845d18e10efa7985c61f2d31e75a88c11b2935219337797"
+      "etag": "0x8DF47E5F8442AAC",
+      "hash": "10c0f7fe61a883988b1c7e1baed4b0999282b6171d9fae74b084f23f119ce26a"
     },
     "riscv64_linux_musl": {
-      "etag": "0x8DF31D4C9C4AA5A",
-      "hash": "4532498bde89d776dcfc66e6daa0e8771e56f57ce3d850cce015b44efa11c80c"
+      "etag": "0x8DF47E5FA18F227",
+      "hash": "02178b733ecaee55f1356e20d628e405604ef77e7cb9627009a3b71f68caddf7"
     }
   }
 }

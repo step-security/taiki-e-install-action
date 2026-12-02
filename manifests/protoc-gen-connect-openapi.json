@@ -2,23 +2,73 @@
   "rust_crate": null,
   "template": {
     "x86_64_linux_musl": {
-      "url": "https://github.com/sudorandom/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_linux_amd64.tar.gz"
+      "url": "https://github.com/connectrpc/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_linux_amd64.tar.gz"
     },
     "x86_64_macos": {
-      "url": "https://github.com/sudorandom/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_darwin_all.tar.gz"
+      "url": "https://github.com/connectrpc/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_darwin_all.tar.gz"
     },
     "x86_64_windows": {
-      "url": "https://github.com/sudorandom/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_windows_amd64.tar.gz"
+      "url": "https://github.com/connectrpc/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_windows_amd64.tar.gz"
     },
     "aarch64_linux_musl": {
-      "url": "https://github.com/sudorandom/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_linux_arm64.tar.gz"
+      "url": "https://github.com/connectrpc/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_linux_arm64.tar.gz"
     },
     "aarch64_windows": {
-      "url": "https://github.com/sudorandom/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_windows_arm64.tar.gz"
+      "url": "https://github.com/connectrpc/protoc-gen-connect-openapi/releases/download/v${version}/protoc-gen-connect-openapi_${version}_windows_arm64.tar.gz"
     }
   },
   "latest": {
-    "version": "0.28.0"
+    "version": "0.30.0"
+  },
+  "0.30": {
+    "version": "0.30.0"
+  },
+  "0.30.0": {
+    "x86_64_linux_musl": {
+      "etag": "0x8DF3C36DAB6B2F2",
+      "hash": "242df46e4876bcd1cb5dc01bf8129316621579a15a5d9f4be161221032225837"
+    },
+    "x86_64_macos": {
+      "etag": "0x8DF3C36DBBCD2DA",
+      "hash": "5886d542d4b4e86134ec78d42ca320ad3a4af31427b508fa48f8e048eb5cbc02"
+    },
+    "x86_64_windows": {
+      "etag": "0x8DF3C36DABE726E",
+      "hash": "c9a2e0df03d83baae302ffb51929f1e14ff39be9fbfd7c32a0847d836e251ffe"
+    },
+    "aarch64_linux_musl": {
+      "etag": "0x8DF3C36DB00FCD0",
+      "hash": "97b9c980058501d491b445e17d8345c822bf1f62035fe7c3ca578b9e4e5c14b8"
+    },
+    "aarch64_windows": {
+      "etag": "0x8DF3C36DAC4115F",
+      "hash": "abbc1224a45930eaf57453f66a03474d53eb2074c788f0320bf871468009e926"
+    }
+  },
+  "0.29": {
+    "version": "0.29.0"
+  },
+  "0.29.0": {
+    "x86_64_linux_musl": {
+      "etag": "0x8DF3C1892FBD9F2",
+      "hash": "b0533909845720d4c3c1e46d7e657dc68f0b7216c7102f91a348f1432733d878"
+    },
+    "x86_64_macos": {
+      "etag": "0x8DF3C1893F88D0D",
+      "hash": "395c36464b6dfd1bec6f3cfeb76d0410bca4a396bcb739989afde79284ea40d2"
+    },
+    "x86_64_windows": {
+      "etag": "0x8DF3C1893C99734",
+      "hash": "fd1744ac60d363f707129f6ddcb76fc1d0eecdf479c92fa471d354582c50eb43"
+    },
+    "aarch64_linux_musl": {
+      "etag": "0x8DF3C1892F5787D",
+      "hash": "828d93ffc69bc2d10473ca76715991bc4abeb505e5d160cdd7640da8461f52e7"
+    },
+    "aarch64_windows": {
+      "etag": "0x8DF3C18930B99B9",
+      "hash": "4c51da127eccd429d831903a3d3849c3f9cba496eaf047910a703849df9797dd"
+    }
   },
   "0.28": {
     "version": "0.28.0"

@@ -199,7 +199,7 @@ jobs:
       - run: apk --no-cache del bash
         shell: sh
         if: startsWith(matrix.container, 'alpine')
-      - uses: ./
+      - uses: $/
         with:
           tool: ${{ steps.tool-list.outputs.tool }}
       # Test all shells listed in https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsshell
@@ -238,9 +238,7 @@ jobs:
       # check it with CI. (e.g., 0.14.0->0.16.0 update change it
       # from "cargo-binstall <version>" to "<version>")
       - run: |
-          if [[ "$(cargo-binstall binstall -V)" != "$(jq -r '.latest.version' manifests/cargo-binstall.json)" ]]; then
-            exit 1
-          fi
+          [[ "$(cargo-binstall binstall -V)" == "$(jq -r '.latest.version' manifests/cargo-binstall.json)" ]] || exit 1
         if: matrix.bash != 'cygwin' && matrix.os != 'windows-11-arm' && !startsWith(matrix.container, 'opensuse')
 
   test-alias:
@@ -256,7 +254,7 @@ jobs:
       # cross attempts to install rust-src when Cargo.toml is available even if `cross --version`
       - run: rm -- Cargo.toml
       - run: env
-      - uses: ./
+      - uses: $/
         with:
           # NB: Update alias list in tools/ci/release-post-commit.sh, case for aliases in main.sh,
           # and match for alias for tools/codegen/src/tools-markdown.rs.
@@ -280,6 +278,7 @@ jobs:
       matrix:
         include:
           - fallback: none
+          - fallback: skip
           - fallback: cargo-install
           - fallback: cargo-binstall
           - fallback: cargo-binstall
@@ -296,7 +295,22 @@ jobs:
       # cross attempts to install rust-src when Cargo.toml is available even if `cross --version`
       - run: rm -- Cargo.toml
       - run: env
-      - uses: ./
+      - name: Set up an incompatible cargo-binstall outside the install directory
+        run: |
+          mkdir -p -- "${RUNNER_TEMP}/binstall/bin"
+          cat >"${RUNNER_TEMP}/binstall/bin/cargo-binstall" <<'EOF'
+          #!/usr/bin/env bash
+          if [[ "$*" == 'binstall -V' ]]; then
+            printf '%s\n' '0.0.0'
+          else
+            printf >&2 '%s\n' 'incompatible cargo-binstall was called'
+            exit 1
+          fi
+          EOF
+          chmod +x "${RUNNER_TEMP}/binstall/bin/cargo-binstall"
+          printf '%s\n' "${RUNNER_TEMP}/binstall/bin" >>"${GITHUB_PATH}"
+        if: matrix.fallback == 'cargo-binstall'
+      - uses: $/
         id: install
         continue-on-error: ${{ matrix.fallback == 'none' }}
         with:
@@ -304,11 +318,18 @@ jobs:
           fallback: ${{ matrix.fallback }}
       - run: exit 1
         if: matrix.fallback == 'none' && steps.install.outcome != 'failure'
+      - run: |
+          ! type -P parse-changelog
+        if: matrix.fallback == 'skip'
+      - run: |
+          [[ "$("${RUNNER_TEMP}/binstall/bin/cargo-binstall" binstall -V)" == '0.0.0' ]] || exit 1
+          [[ "$(cargo-binstall binstall -V)" == "$(jq -r '.latest.version' manifests/cargo-binstall.json)" ]] || exit 1
+        if: matrix.fallback == 'cargo-binstall'
       - name: Test bash
         run: parse-changelog --version
         shell: bash
-        if: matrix.fallback != 'none'
+        if: matrix.fallback == 'cargo-binstall' || matrix.fallback == 'cargo-install'
       - name: Test sh
         run: parse-changelog --version
         shell: sh
-        if: matrix.fallback != 'none'
+        if: matrix.fallback == 'cargo-binstall' || matrix.fallback == 'cargo-install'
