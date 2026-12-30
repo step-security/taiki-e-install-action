@@ -1,10 +1,5 @@
 [package]
 name = "install-action-manifest-schema"
-<<<<<<< 2918670274e9ac3f5d8d56832c877ff0aaf089e4
-version = "0.3.0"
-edition = "2021"
-publish = []
-=======
 version = "0.3.0" #publish:version
 edition = "2024"
 rust-version = "1.96" # Align to cargo-binstall: https://crates.io/crates/cargo-binstall
@@ -25,7 +20,6 @@ allowed_external_types = [
     "semver::*",
     "serde_core::*",
 ]
->>>>>>> fae082e1001c2f90fe6bcf6f580ad4db773101a9
 
 [lib]
 doc-scrape-examples = false
