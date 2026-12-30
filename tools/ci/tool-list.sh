@@ -3,7 +3,7 @@
 set -CeEuo pipefail
 IFS=$'\n\t'
 trap -- 's=$?; printf >&2 "%s\n" "${0##*/}:${LINENO}: \`${BASH_COMMAND}\` exit with ${s}"; exit ${s}' ERR
-cd -- "$(dirname -- "$0")"/../..
+CDPATH='' cd -P -- "$(dirname -- "$0")"/../..
 
 # They don't provide prebuilt binaries for musl or old glibc host.
 # version `GLIBC_2.39' not found
@@ -132,7 +132,7 @@ case "$(uname -s)" in
       # no zstd in package manager
       debian/eol:jessie-slim | ubuntu:14.04 | alpine:3.2) incompat_tools+=(bpf-linker) ;;
       # x: error while loading shared libraries: libssl.so.3: cannot open shared object file: No such file or directory
-      ubuntu:rolling | fedora:latest | archlinux:latest) incompat_tools+=(xbuild) ;;
+      ubuntu:rolling | ubuntu:devel | fedora:latest | archlinux:latest) incompat_tools+=(xbuild) ;;
     esac
     ;;
   Darwin)
@@ -256,12 +256,12 @@ case "${host_os}" in
     fi
     ;;
 esac
-# cargo-watch/watchexec-cli is supported by cargo-binstall (through quickinstall)
+# cargo-watch is supported by cargo-binstall (through quickinstall)
 case "${version}" in
-  latest) tools+=(cargo-watch watchexec-cli) ;;
-  major.minor.patch) tools+=(cargo-watch@8.5.2 watchexec-cli@2.1.2) ;;
-  major.minor) tools+=(cargo-watch@8.5 watchexec-cli@2.1) ;;
-  major) tools+=(cargo-watch@8 watchexec-cli@2) ;;
+  latest) tools+=(cargo-watch) ;;
+  major.minor.patch) tools+=(cargo-watch@8.5.2) ;;
+  major.minor) tools+=(cargo-watch@8.5) ;;
+  major) tools+=(cargo-watch@8) ;;
   *) exit 1 ;;
 esac
 
