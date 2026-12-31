@@ -17,6 +17,8 @@ pub fn workspace_root() -> &'static Path {
 pub struct BaseManifest {
     /// Link to the GitHub repository.
     pub repository: String,
+    /// Deprecation reason shown in TOOLS.md.
+    pub deprecated: Option<String>,
     /// Alternative link for the project.  Automatically detected if possible.
     pub website: Option<String>,
     /// Markdown syntax for links to licenses.  Automatically detected if possible.
@@ -50,6 +52,9 @@ pub struct BaseManifest {
 impl BaseManifest {
     /// Validate the manifest.
     pub fn validate(&self) {
+        if let Some(reason) = &self.deprecated {
+            assert!(!reason.trim().is_empty(), "deprecated must include a reason");
+        }
         for bin in self.bin.iter().chain(self.platform.values().flat_map(|m| &m.bin)) {
             assert!(!bin.as_slice().is_empty());
             for bin in bin.as_slice() {
@@ -65,12 +70,10 @@ impl BaseManifest {
         if self.platform.is_empty() {
             panic!("At least one platform must be specified");
         }
-        if let Some(website) = &self.website {
-            if website.is_empty() || *website == self.repository {
-                panic!(
-                    "Please do not put the repository in website, or set website to an empty value"
-                );
-            }
+        if let Some(website) = &self.website
+            && (website.is_empty() || *website == self.repository)
+        {
+            panic!("Please do not put the repository in website, or set website to an empty value");
         }
         if self.license_markdown.is_empty() {
             panic!("license_markdown can not be an empty value");

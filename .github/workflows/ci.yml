@@ -13,6 +13,7 @@ env:
   CARGO_INCREMENTAL: 0
   CARGO_NET_GIT_FETCH_WITH_CLI: true
   CARGO_NET_RETRY: 10
+  CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: allow
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
   RUSTFLAGS: -D warnings
@@ -157,7 +158,7 @@ jobs:
             # CentOS 6's curl (7.19.7) has no curl has no --proto/--tlsv1.2.
             retry yum install -y gcc openssl-devel
             retry curl -fsSL --retry 10 https://curl.se/download/curl-7.34.0.tar.gz | tar xzf -
-            cd -- curl-*
+            CDPATH='' cd -P -- curl-*
             ./configure --prefix=/usr/local --with-ssl
             make
             make install
@@ -228,11 +229,11 @@ jobs:
       - name: Test powershell
         run: just --version; shfmt --version; protoc --version; rustc --version; cargo --version; rustup --version
         shell: powershell
-        if: startsWith(matrix.os, 'windows')
+        if: runner.os == 'Windows'
       - name: Test cmd
         run: just --version & shfmt --version & protoc --version & rustc --version & cargo --version & rustup --version
         shell: cmd # zizmor: ignore[misfeature] used for compatibility testing
-        if: startsWith(matrix.os, 'windows')
+        if: runner.os == 'Windows'
       # We use the version output to check the version of cargo-binstall, but they
       # several times change the version output format in the past so we need to
       # check it with CI. (e.g., 0.14.0->0.16.0 update change it

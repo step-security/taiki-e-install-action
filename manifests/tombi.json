@@ -2,13 +2,484 @@
   "rust_crate": null,
   "template": null,
   "latest": {
-    "version": "1.11.3"
+    "version": "1.12.10"
   },
   "1": {
-    "version": "1.11.3"
+    "version": "1.12.10"
+  },
+  "1.12": {
+    "version": "1.12.10"
+  },
+  "1.12.11": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF656EED66707B",
+      "hash": "526c5f97d356a40d0d242b9c8c967065918f8a9d62a2a88285ca68052a51a2a3",
+      "bin": "tombi-cli-1.12.11-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF656EEC748D5C",
+      "hash": "97cf0940c801c399e3419bae54c405037dac15c3d58f324e12c3796965fda986",
+      "bin": "tombi-cli-1.12.11-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF656EED7C9E98",
+      "hash": "4b8efb030559909f8026e9b49877be899492ca8b067c9657e7470edb08dbbb4b"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF656EEC7CA226",
+      "hash": "2fa68baebde8f731a87d0e897cb8fc305945674855adb41275a6f42c190ef639",
+      "bin": "tombi-cli-1.12.11-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF656EEC770328",
+      "hash": "c18679afac44e373d49ba75b9d1cff0878f4b615866809ca9441a4314d59b654",
+      "bin": "tombi-cli-1.12.11-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF656EEC8F51CC",
+      "hash": "c2669dc063ee376e8e9c13116bb0dc137a53cabe62e979092dbe51927ce889a4"
+    }
+  },
+  "1.12.10": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF64D447BD6260",
+      "hash": "632201daaf811923bce6a8104da1f4a62fdf2e0a443b840904dc07a73cf39a64",
+      "bin": "tombi-cli-1.12.10-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF64D4463CD819",
+      "hash": "87712b8335ecae97fddee2509ddcac3728b876a9292396cafbf8d84cd7883e39",
+      "bin": "tombi-cli-1.12.10-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF64D446FA39A8",
+      "hash": "bb4a3cbe0ea88ac465c20fcfe57ab8b7fb6f82cf7aa584bc74e2e1861083105d"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF64D446F473C6",
+      "hash": "a168fd635fc52626bd634f7b254e5af51f7847f16a0e21485e572a2433bad4a0",
+      "bin": "tombi-cli-1.12.10-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF64D4475F19A4",
+      "hash": "5eb6e8b18ecfb828964ec1ca51763f6039a760768bdbcc1c458b2b4efd3f183e",
+      "bin": "tombi-cli-1.12.10-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF64D44F9A8BBE",
+      "hash": "ea82b7665d13bcdaa1205d47d1b4834b912c50d3f445d4a462f0ecb9ee23b2fb"
+    }
+  },
+  "1.12.9": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF64799D13E906",
+      "hash": "5d79cca42574e36a856a8d84b927bdc62ecabbddc4264c2b1e0a905ae0d4023a",
+      "bin": "tombi-cli-1.12.9-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF64799B6A69BD",
+      "hash": "d121e5765d5d3759587f26987578ae422000574b8c8d737c8836c238643f0fe2",
+      "bin": "tombi-cli-1.12.9-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF64799C29C02B",
+      "hash": "0753b9285a25b6527095ef283a40db938cc1af55372421372f20812f770cc539"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF6479A0E94638",
+      "hash": "44b1be2f4dc0ba2292e145246328dab234632c2863f4ac06ab36c394656bd74b",
+      "bin": "tombi-cli-1.12.9-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF6479A215306C",
+      "hash": "1dfba3ac36907f63e501713c2c7bbacd632c55ef3d29c7ab8e12801141b57bf3",
+      "bin": "tombi-cli-1.12.9-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF6479A3C9BF09",
+      "hash": "4eeec26b96ddda2823257daa7b00545427b337d655b410728c40d4d77c66535d"
+    }
+  },
+  "1.12.8": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF634E3A19B69D",
+      "hash": "d44543644993567702348fb0014339e4c134f48b203abd419893bb3c34adb902",
+      "bin": "tombi-cli-1.12.8-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF634E3837C95E",
+      "hash": "d0cbcf3910e91596e32556d60ff3744d207ea557479f270dbe309234b014fa5a",
+      "bin": "tombi-cli-1.12.8-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF634E3930B9AE",
+      "hash": "95546f28485e6db512fe51258b110c4d7a32ed8616a9e35ad328f4a515d2d54f"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF634E3843074E",
+      "hash": "0ff1a0ca40e0f8abfcec5f548af92d569210088338f786f90ab1930949d28b05",
+      "bin": "tombi-cli-1.12.8-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF634E3F08CE85",
+      "hash": "757f955e427e08597b269a676654bea835d09e77f66a8937ebe98baaa2eea474",
+      "bin": "tombi-cli-1.12.8-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF634E3FAC345E",
+      "hash": "e1f58772b8801016cfadd247e5586434dcf5b3675bad66ecffdf1c26e4279aae"
+    }
+  },
+  "1.12.7": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF631CBEEFC4C5",
+      "hash": "5290a3849fdc877c1fc403ed424f2b065d3ff43fa34a40fa7d6df5432114c72d",
+      "bin": "tombi-cli-1.12.7-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF631CBE09E4CC",
+      "hash": "1de54fba2182e919404cbc77bb034b6ac1bdfbee184d9a41cbab53d334f588d8",
+      "bin": "tombi-cli-1.12.7-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF631CC1BF91C7",
+      "hash": "ffad50e16fd3e8fd69c128647e0c8de8964bdeed40a32d41ad5d84c7b5595652"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF631CBE0EC155",
+      "hash": "4df3a04d485f35069b5a65a93b145aba386591473b8d6a0721e18b3266e90dad",
+      "bin": "tombi-cli-1.12.7-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF631CBE1376EC",
+      "hash": "0aa9a21ff6b5fd71bc7c22ff748d6fa90c49358d84ce2191adceab62fe4ba240",
+      "bin": "tombi-cli-1.12.7-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF631CBE0886C0",
+      "hash": "1e98775cbf2ed19eaa1a9a7800cb3f21df916e550b481ca010a6ac57c6558b03"
+    }
+  },
+  "1.12.6": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF6220EF2D3C5E",
+      "hash": "5448404fc0e09107037bd8ad5e2e25a5ffdccd0a4f1c1480b48d6b4d16bc3c9c",
+      "bin": "tombi-cli-1.12.6-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF6220EF7565B0",
+      "hash": "b2401d54ae2fd8e4894f8dfc70d48a8f9dcd0ca07a6b104b634608152eaa1220",
+      "bin": "tombi-cli-1.12.6-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF6220EBD2753D",
+      "hash": "5da8117fdadc6ae0968a38daba3bb4aa26b10bee84285cbbb9f5ff85bf6d9703"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF6220EE91EB2B",
+      "hash": "ed7922c2b435a6c45b31d8b10342134f8fcc02a0047f5cafd160d986f42c14ec",
+      "bin": "tombi-cli-1.12.6-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF6220EEA4C1AA",
+      "hash": "9d4075fefe2357db5920e6b753f2a836ac6820c2eda135b246f0e956b66c9939",
+      "bin": "tombi-cli-1.12.6-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF6220EE74C010",
+      "hash": "ac1813a0fbc17ea78fe253bb7a2f84fd552c6f37b554d78dcd4ff765d5432650"
+    }
+  },
+  "1.12.5": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.5/tombi-cli-1.12.5-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF61D26DC8D9BF",
+      "hash": "231620e05e1fb5a7b44af9323098df4cf299b6ac427c965925613c55e22ee5f2",
+      "bin": "tombi-cli-1.12.5-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.5/tombi-cli-1.12.5-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF61D26CDC69F0",
+      "hash": "df94e38632caffb4ba38c210b0cdef986a7374eea71fb10ae74e3eedc887b756",
+      "bin": "tombi-cli-1.12.5-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.5/tombi-cli-1.12.5-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF61D26D6C5A05",
+      "hash": "5a267843649122a12e8ee9e9452a0c6d7d46456861e5979fe685b59cccd80e66"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.5/tombi-cli-1.12.5-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF61D26BD3241F",
+      "hash": "f87a646da094ee712a283faa6fc68d24044f976edbad83a5b195263107eac37a",
+      "bin": "tombi-cli-1.12.5-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.5/tombi-cli-1.12.5-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF61D26BB253A5",
+      "hash": "ac90037b2e73327454549454d75c8afd43a10de2757a6b3af6f5a4c51210a109",
+      "bin": "tombi-cli-1.12.5-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.5/tombi-cli-1.12.5-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF61D26BE5D3BA",
+      "hash": "80b59dfa57218b44f8c7ec67af1739202bd8416f9412682d9db6095a5bcb67a1"
+    }
+  },
+  "1.12.4": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.4/tombi-cli-1.12.4-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF6164494F134C",
+      "hash": "29fd93753c61cef4cbf001b3fceab524087985ed320631dc486797063f142b53",
+      "bin": "tombi-cli-1.12.4-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.4/tombi-cli-1.12.4-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF6164485B00B7",
+      "hash": "0d9ca2765101cdcc11dacc6bd3af450505e0a03a0cac9c0306443dbde922c412",
+      "bin": "tombi-cli-1.12.4-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.4/tombi-cli-1.12.4-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF616449429E2A",
+      "hash": "f4e2cde595088d1d001df74b05dbe74f2916adb9e63375ed9382be405388af63"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.4/tombi-cli-1.12.4-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF61644851BC55",
+      "hash": "97cb219250e6d98ccc39f370c1a1df09efbb7599e8d76eb47a051bccf394033d",
+      "bin": "tombi-cli-1.12.4-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.4/tombi-cli-1.12.4-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF6164488CD522",
+      "hash": "c8cabc5ee14bb8ad8d69f7ae6d0b02fd06da12f13a5255dacd473a53d79d52f8",
+      "bin": "tombi-cli-1.12.4-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.4/tombi-cli-1.12.4-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF616448782BDB",
+      "hash": "49c3e42a1342c0dcbb33e57b5f507db34fee858c3b990726061c0d6d5efd83f8"
+    }
+  },
+  "1.12.3": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.3/tombi-cli-1.12.3-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF60F5ACD29C8E",
+      "hash": "19a25116c0fd414c612a323c6dfe86dd74c2e860e1a9bd8d161466cb12a21dcd",
+      "bin": "tombi-cli-1.12.3-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.3/tombi-cli-1.12.3-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF60F5AB7D30DC",
+      "hash": "9b6ccf3ab7f5fc440b8a39608634ad13233270ef4a339ea3b9166484b8c97d9b",
+      "bin": "tombi-cli-1.12.3-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.3/tombi-cli-1.12.3-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF60F5AC5E6838",
+      "hash": "1dead64017aba2229b062f23cbb2e87da6d89583621016a61b435888a8059726"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.3/tombi-cli-1.12.3-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF60F5AB5B9DE3",
+      "hash": "84511e831f222da3e750cd00f9b09c435cd08985513f2aca67123ad863fa3321",
+      "bin": "tombi-cli-1.12.3-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.3/tombi-cli-1.12.3-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF60F5AB64BB5F",
+      "hash": "19fbfa6dd441ae0058f9e5736ae64aa80499ca9f1a895690a07c6339ac79280f",
+      "bin": "tombi-cli-1.12.3-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.3/tombi-cli-1.12.3-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF60F5AB7350F7",
+      "hash": "a4b7899d5e3c6ef9a52f10c75526e425522af3bcc142e2110fb99d1f2ddc08ed"
+    }
+  },
+  "1.12.2": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF603CEBB43892",
+      "hash": "d4b57a0698cc3ddd52817ce7420853d267fd3621338137d2f2f10e380431f6ea",
+      "bin": "tombi-cli-1.12.2-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF603CEA3A623D",
+      "hash": "677b4549a79eb197c56244d7123a271a7f63770536c64545fbd33db377e2071d",
+      "bin": "tombi-cli-1.12.2-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF603CEBB5E46E",
+      "hash": "8f5bd1dd53b61e7f2af11de195798bcb940b12ad02096e8f5caffa42cd806d32"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF603CEA322E24",
+      "hash": "4133e4e8aef439a56c0bc9854f90c245c3d119d4dfc418e375fd86a6d2e8f661",
+      "bin": "tombi-cli-1.12.2-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF603CEA30D013",
+      "hash": "cda4edcbb284838858ad3385688b34a4680476145ef2e9d9d5cb9df05fbc1a49",
+      "bin": "tombi-cli-1.12.2-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF603CEBCA1900",
+      "hash": "8c29b0c0507ae883da28992122ea84c015d707df44926727ada98c5b4bd1391d"
+    }
+  },
+  "1.12.1": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF5D953FF09FA3",
+      "hash": "d7b4d8e8934e28fce9675e6bab8208c0f640867c1fffc32f611da0203c6b3f3c",
+      "bin": "tombi-cli-1.12.1-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF5D953EDC19BB",
+      "hash": "cc4bcc81229226cf8be9ced9125718211232799ff577563fb68b63f29c92fd29",
+      "bin": "tombi-cli-1.12.1-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF5D953FD4FC65",
+      "hash": "0eb30c574f434a2037e7785d5a9de54574d5424bc9249826493003aa33a39d40"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF5D953EE99F0B",
+      "hash": "44cb07157f8638423b6c3f78f5f7c99286cbc2ff7c70d0de12f68039c4a63d61",
+      "bin": "tombi-cli-1.12.1-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF5D953EEE2DCB",
+      "hash": "1ca8be7d5be04c18287559d5021056e85669e36d3e770e65eff5b1674bbbf21e",
+      "bin": "tombi-cli-1.12.1-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF5D953F082842",
+      "hash": "c403075596df5ab524cc8dfc44ce143d3f35e79f156ffe8d39d8d47b4d831638"
+    }
+  },
+  "1.12.0": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF560BEDD61FC0",
+      "hash": "54dc0e8041b5e0cf4e8ad51687789a88c251cc478f299899bf0d2a2a7dc9b474",
+      "bin": "tombi-cli-1.12.0-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF560BEC8C2361",
+      "hash": "52c17958abb5a445fd9d06544d4c0c617e927c753cd010b7feb55609003d6a17",
+      "bin": "tombi-cli-1.12.0-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF560BED52B6A8",
+      "hash": "9e58fccae8a9af1d293ab905cc12cfa3a019c6ba6cdd70af8ac8ec6ccc3ea2a3"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF560BEC8A50AD",
+      "hash": "cddbe3a4cf0ca32e1ad92041d5db28f27feb4403c784aca53e25bae5245179b3",
+      "bin": "tombi-cli-1.12.0-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF560BEC7CF24A",
+      "hash": "84b81a11b2ad176496d8e244aab65cc92643ca873d500d8e6a83052250e0c15a",
+      "bin": "tombi-cli-1.12.0-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF560BEC8BAEC1",
+      "hash": "d200e19b775397fe9b76099051292e8d88edc21b5674f19f91c834d34e638233"
+    }
   },
   "1.11": {
-    "version": "1.11.3"
+    "version": "1.11.4"
+  },
+  "1.11.4": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF5111D939CBF0",
+      "hash": "6f9146498d2c3f8a1db9a4ea5b3b3e32ab1000c53d9392b6141aafc0c22d0b6b",
+      "bin": "tombi-cli-1.11.4-x86_64-unknown-linux-musl/tombi"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF5111D888D3E8",
+      "hash": "50fa598299dc4f4fbd4cdbbfd6bde11c57fbf6853a65511099ad8c886ec2d01f",
+      "bin": "tombi-cli-1.11.4-x86_64-apple-darwin/tombi"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF5111D925E527",
+      "hash": "0a009e3c4ffbe34d02565c56f304a47d5b5a4caed83934c2c3d5d8f5279c1999"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF5111D880ED93",
+      "hash": "b87d2a5b98e3c489e290da7565173b9578f0bfdd0993b8dbba50396a92efabe8",
+      "bin": "tombi-cli-1.11.4-aarch64-unknown-linux-musl/tombi"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF5111D881FDD6",
+      "hash": "b80f3efcb6ea9bab05b26855d1c4c2173bddbcf77da89494c0c04c62facaa92c",
+      "bin": "tombi-cli-1.11.4-aarch64-apple-darwin/tombi"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF5111D895221A",
+      "hash": "baf134d9a340404c0dc665db909aab4f3928532a49be7a5330ef2592179bf237"
+    }
   },
   "1.11.3": {
     "x86_64_linux_musl": {

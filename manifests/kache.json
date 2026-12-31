@@ -2,10 +2,243 @@
   "rust_crate": "kache",
   "template": null,
   "latest": {
-    "version": "2.3.1"
+    "version": "2.6.1"
   },
   "2": {
-    "version": "2.3.1"
+    "version": "2.6.1"
+  },
+  "2.6": {
+    "version": "2.6.1"
+  },
+  "2.6.1": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF6447A617DB0C",
+      "hash": "3a7632357b7eaa6f470bd6ed157cab92be81681c56999d5a966d721c390a9e03",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF6447A6117994",
+      "hash": "b4271f86d6551b25a62334e5ba866649919864959881914ec6a76e837fe00314",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF6447A5FB992A",
+      "hash": "3bba1fa01998af2652bfef6fec93772ef44959511eef723d516c3ea30ffa45c1",
+      "bin": [
+        "kache.exe",
+        "kache-engine.exe"
+      ]
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF6447A4EDA24A",
+      "hash": "7ca3eb864b2ae61a72d4ee1067c512002d77380300b14360d3bd8b942a9e63bd",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF6447A52C8785",
+      "hash": "4c5aa2cd45593a492ac9c31dcd671285e67861dab977b274daef8b392abca9da",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF6447A4EF9BE2",
+      "hash": "0455e89be70d6a7b2fd1c5a2ed9068b568c27ee309b394d4b7dc91836c955454",
+      "bin": [
+        "kache.exe",
+        "kache-engine.exe"
+      ]
+    }
+  },
+  "2.6.0": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.0/kache-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF61B92CEE0675",
+      "hash": "8777f1ed84f04a5951e1d556599e5ab5fbd25ce7f547e324a9392b7c82db958f",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.0/kache-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF61B92C6A9CB3",
+      "hash": "77d0ec57093c79df1ae6401455e96a37f896d8bd6dbdeae361d75d04553f9eb2",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.0/kache-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF61B93525263E",
+      "hash": "23d8b2abd6dc70d7f01865c98d84995893819db19343d9fa8acea6bb9751b5b3",
+      "bin": [
+        "kache.exe",
+        "kache-engine.exe"
+      ]
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.0/kache-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF61B931BD6E92",
+      "hash": "5e7e27f5fedf0370003ea36f1c18b5493d58f0802830026a6d818fd2748cf7f0",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.0/kache-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF61B92B26B421",
+      "hash": "19aaff0c47a40168ca41e633975be12f4b19e8df1dac288d7c787094f82d1f4f",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.0/kache-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF61B92B5B44B2",
+      "hash": "b35a224e2fb3e101089a79d8cea2f251ee9cf99ef1db05f30c491fcc10010580",
+      "bin": [
+        "kache.exe",
+        "kache-engine.exe"
+      ]
+    }
+  },
+  "2.5": {
+    "version": "2.5.1"
+  },
+  "2.5.1": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.1/kache-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF53F7ADAEC1EE",
+      "hash": "af8c4f205bde66cf650efd35d9d912f9d631e3a19cbe410850600186cb9d00f1",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.1/kache-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF53F7ACF18108",
+      "hash": "dcf87ab0ccaeba1402cac9b371c221ee507ec4e0eaab9399c42453a178fb8c8b",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.1/kache-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF53F7AD5613A3",
+      "hash": "ed24031add8d4205daf173126b6fcf51102285e25a52aa9d6ecc1226f2e84e32",
+      "bin": [
+        "kache.exe",
+        "kache-engine.exe"
+      ]
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.1/kache-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF53F7AC8CF7A5",
+      "hash": "183f6c69006fe37741bd0c2deb56747815349f7760695262dbca71b1bb83de93",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.1/kache-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF53F7AC7FC005",
+      "hash": "012c57eb31c29f6ee29d575bf70a8fd5b27dce86a0c89447a40619b1c517a809",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.1/kache-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF53F7AC9C4FBC",
+      "hash": "9b2bd7c2931b9c61a6fe24a56aed335ed682454a7bd806664a0ffa24031ffccb",
+      "bin": [
+        "kache.exe",
+        "kache-engine.exe"
+      ]
+    }
+  },
+  "2.5.0": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.0/kache-x86_64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF518A2B2DA87D",
+      "hash": "483ddab1e0453cdf2c28285383e4ca16551fcd58ac6faed88c112edc44d3dca3",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.0/kache-x86_64-apple-darwin.tar.gz",
+      "etag": "0x8DF518A2AAA8AB4",
+      "hash": "fbb1111b16fab93fd841717b0d0dbd0bdcab0f6bb3944edba613f51a81e0a928",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.0/kache-x86_64-pc-windows-msvc.zip",
+      "etag": "0x8DF518A2AFB1198",
+      "hash": "d34a084f1e34172a41477bdab6ae444986a8008cd1114dd864a33564631ed04c",
+      "bin": [
+        "kache.exe",
+        "kache-engine.exe"
+      ]
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.0/kache-aarch64-unknown-linux-musl.tar.gz",
+      "etag": "0x8DF518A2997F0F7",
+      "hash": "c785a59884b10ce3d5f0468f697456effc70e2657bcad615933ddcbf508c65c0",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.0/kache-aarch64-apple-darwin.tar.gz",
+      "etag": "0x8DF518A29F242A1",
+      "hash": "7dd1919c113afeb84a09aeb79de14f79b6ed60139da304872d2857a3fd92ed97",
+      "bin": [
+        "kache",
+        "kache-engine"
+      ]
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.5.0/kache-aarch64-pc-windows-msvc.zip",
+      "etag": "0x8DF518A29B1C48D",
+      "hash": "c49eed9e8506e754b42da4d3862f3289e250a2a3b8ef26ddb0d8e90fcb884b6c",
+      "bin": [
+        "kache.exe",
+        "kache-engine.exe"
+      ]
+    }
+  },
+  "2.4": {
+    "version": "2.4.0"
   },
   "2.4.0": {
     "x86_64_linux_musl": {
